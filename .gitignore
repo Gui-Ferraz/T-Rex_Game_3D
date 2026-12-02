@@ -1,0 +1,13 @@
+# Compiled binaries
+*.o
+*.exe
+
+# VS Code
+.vscode/
+
+# CMake
+build/
+tests/
+
+# Development process
+notes/
