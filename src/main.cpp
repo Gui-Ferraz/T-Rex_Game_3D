@@ -9,7 +9,6 @@
 #include "graphics/Renderer.hpp"
 
 #include <algorithm>
-#include <cstdint>
 #include <iostream>
 #include <vector>
 
@@ -39,11 +38,9 @@ int main()
     texture.setSmooth(false);
     sf::Sprite sprite(texture);
 
+    // Pixels buffer
     Framebuffer framebuffer(WIDTH, HEIGHT);
     ZBuffer zbuffer(WIDTH, HEIGHT);
-
-    // Pixel buffer used to transfer framebuffer data to SFML
-    std::vector<std::uint8_t> pixels(WIDTH * HEIGHT * 4);
 
     // Game
     float survivalTime = 0.0f;
@@ -199,21 +196,8 @@ int main()
             );
         }
 
-        // Convert framebuffer pixels to RGBA byte array
-        const auto& framebufferPixels = framebuffer.getPixels();
-
-        for (std::size_t i = 0; i < framebufferPixels.size(); ++i)
-        {
-            const Color& color = framebufferPixels[i];
-
-            pixels[i * 4 + 0] = color.r;
-            pixels[i * 4 + 1] = color.g;
-            pixels[i * 4 + 2] = color.b;
-            pixels[i * 4 + 3] = color.a;
-        }
-
         // Update SFML texture
-        texture.update(pixels.data());
+        texture.update(framebuffer.rawPixels());
 
         // Display framebuffer
         window.clear();
