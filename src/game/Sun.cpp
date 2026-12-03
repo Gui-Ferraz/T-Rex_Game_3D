@@ -2,7 +2,7 @@
 
 #include "graphics/MeshFactory.hpp"
 
-Sun::Sun() : speed(0.9f), leftLimit(-18.0f), rightStart(12.0f)
+Sun::Sun() : speed(0.4f), leftLimit(-18.0f), rightStart(12.0f)
 {
     mesh = createSphereMesh(0.5f, 16.0f, 8.0f);
     mesh.color = Color(255, 201, 14);

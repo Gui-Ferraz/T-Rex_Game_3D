@@ -40,6 +40,7 @@ add_library(graphics
     src/game/ObstacleManager.cpp
     src/game/Collision.cpp
     src/game/Sun.cpp
+    src/graphics/NormalGenerator.cpp
 )
 
 target_include_directories(graphics PUBLIC include)
@@ -57,6 +58,7 @@ add_executable(light_tests tests/light_tests.cpp)
 add_executable(lighting_tests tests/lighting_tests.cpp)
 add_executable(renderer_tests tests/renderer_tests.cpp)
 add_executable(mesh_factory_tests tests/mesh_factory_tests.cpp)
+add_executable(normal_generator_tests tests/normal_generator_tests.cpp)
 
 add_executable(TRex3D src/main.cpp)
 
@@ -72,6 +74,7 @@ target_link_libraries(light_tests PRIVATE graphics math)
 target_link_libraries(lighting_tests PRIVATE graphics math)
 target_link_libraries(renderer_tests PRIVATE graphics math)
 target_link_libraries(mesh_factory_tests PRIVATE graphics math)
+target_link_libraries(normal_generator_tests PRIVATE graphics math)
 
 target_link_libraries(TRex3D PRIVATE
     graphics
@@ -115,3 +118,4 @@ add_test(NAME light_tests COMMAND light_tests)
 add_test(NAME lighting_tests COMMAND lighting_tests)
 add_test(NAME renderer_tests COMMAND renderer_tests)
 add_test(NAME mesh_factory_tests COMMAND mesh_factory_tests)
+add_test(NAME normal_generator_tests COMMAND normal_generator_tests)
