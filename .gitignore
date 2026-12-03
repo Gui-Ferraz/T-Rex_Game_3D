@@ -1,6 +1,5 @@
 # Compiled binaries
 *.o
-*.exe
 
 # VS Code
 .vscode/
